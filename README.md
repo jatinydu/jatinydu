@@ -1,119 +1,51 @@
-<h1 align="center">Hey 👋, I'm Jatin Kumar</h1>
-
-<h3 align="center">
-Full Stack Developer • GenAI Explorer • Open Source Contributor
-</h3>
+<img src="./assets/header.svg" width="100%" alt="jatin@arch — fastfetch, full-stack dev and GenAI explorer"/>
 
 <p align="center">
-Building scalable web apps, AI-powered products, and developer-focused experiences.
+  <samp>
+    <a href="https://jatinydu.vercel.app/">portfolio</a> ·
+    <a href="https://x.com/jatinydu">x</a> ·
+    <a href="https://www.linkedin.com/in/jatinydu/">linkedin</a> ·
+    <a href="mailto:jatinkyadu@gmail.com">mail</a>
+  </samp>
 </p>
+
+<p><samp>
+full-stack dev from raipur. i build web apps and AI tools, mostly in typescript.<br/>
+right now: shipping earlyfound, learning langgraph + rag, contributing to gssoc '26 and nsoc '26.
+</samp></p>
+
+<br/>
+
+<samp>~/projects</samp>
+
+<p>
+  <a href="https://github.com/jatinydu"><img src="./assets/projects/earlyfound.svg" width="49%" alt="EarlyFound — tracks career pages for new roles"/></a>
+  <a href="https://github.com/jatinydu/sip"><img src="./assets/projects/sip.svg" width="49%" alt="sip — loyalty platform for small businesses"/></a>
+  <a href="https://github.com/jatinydu/fyndwork"><img src="./assets/projects/fyndwork.svg" width="49%" alt="fyndwork — micro-internships"/></a>
+  <a href="https://github.com/jatinydu"><img src="./assets/projects/quickbookus.svg" width="49%" alt="QuickBookUs — appointment booking"/></a>
+  <a href="https://github.com/jatinydu/linkid"><img src="./assets/projects/linkid.svg" width="49%" alt="linkid — GSSoC '26 / NSoC '26 project"/></a>
+  <a href="https://github.com/jatinydu/frontend-interview-preparation"><img src="./assets/projects/frontend-prep.svg" width="49%" alt="frontend-interview-prep — interview guide"/></a>
+</p>
+
+<br/>
+
+<samp>~/.local/bin</samp>
+
+<img src="./assets/pacman.svg" width="100%" alt="Stack: TypeScript, Node.js, React, Next.js, Tailwind, Express, Postgres, MongoDB, Redis, Docker, Kubernetes, Git, Neovim, Hyprland. Learning LangChain, LangGraph, RAG and AI agents."/>
+
+<br/>
+<br/>
+
+<samp>~/.cache/github</samp>
 
 <p align="center">
-  <a href="https://github.com/jatinydu">
-    <img src="https://komarev.com/ghpvc/?username=jatinydu&label=Profile%20Views&color=0f172a&style=for-the-badge" />
-  </a>
+  <img src="https://github-readme-stats.vercel.app/api?username=jatinydu&show_icons=true&count_private=true&include_all_commits=true&rank_icon=github&border_radius=12&bg_color=191724&title_color=c4a7e7&icon_color=eb6f92&text_color=e0def4&ring_color=c4a7e7&border_color=403d52&custom_title=git%20stats" height="170" alt="GitHub stats"/>
+  <img src="https://github-readme-streak-stats-eight.vercel.app/?user=jatinydu&background=191724&border=403d52&stroke=403d52&ring=c4a7e7&fire=eb6f92&currStreakNum=e0def4&sideNums=e0def4&currStreakLabel=c4a7e7&sideLabels=908caa&dates=6e6a86&border_radius=12" height="170" alt="GitHub streak"/>
 </p>
 
----
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/jatinydu/jatinydu/output/snake-dark.svg"/>
+  <img alt="contribution snake" src="https://raw.githubusercontent.com/jatinydu/jatinydu/output/snake.svg" width="100%"/>
+</picture>
 
-## 🚀 About Me
-
-- 🔭 Currently building **EarlyFound** — a career page tracker
-- 🌱 Learning **Generative AI, LangGraph, RAG Systems & Scalable Architectures**
-- 💡 Interested in **AI Agents, SaaS, Open Source & Developer Tools**
-- 🏆 Top 5 in university coding competition
-- 🎯 Goal: Build impactful AI-powered products for real-world problems
-- ⚡ Fun fact: I love building products from ideas faster than I can explain them
-
----
-
-## 🌐 Connect With Me
-
-<p align="left">
-<a href="https://www.linkedin.com/in/jatinydu/" target="_blank">
-<img src="https://img.shields.io/badge/LinkedIn-0A66C2?style=for-the-badge&logo=linkedin&logoColor=white"/>
-</a>
-
-<a href="https://x.com/jatinydu" target="_blank">
-<img src="https://img.shields.io/badge/Twitter-000000?style=for-the-badge&logo=x&logoColor=white"/>
-</a>
-
-<a href="mailto:jatinkyadu@gmail.com">
-<img src="https://img.shields.io/badge/Gmail-EA4335?style=for-the-badge&logo=gmail&logoColor=white"/>
-</a>
-
-<a href="https://github.com/jatinydu" target="_blank">
-<img src="https://img.shields.io/badge/GitHub-181717?style=for-the-badge&logo=github&logoColor=white"/>
-</a>
-</p>
-
----
-
-## 🛠 Tech Stack
-
-### Frontend
-![React](https://img.shields.io/badge/React-20232A?style=for-the-badge&logo=react)
-![Next JS](https://img.shields.io/badge/Next.js-000000?style=for-the-badge&logo=next.js)
-![TypeScript](https://img.shields.io/badge/TypeScript-3178C6?style=for-the-badge&logo=typescript)
-![TailwindCSS](https://img.shields.io/badge/Tailwind_CSS-06B6D4?style=for-the-badge&logo=tailwind-css)
-![Redux](https://img.shields.io/badge/Redux-764ABC?style=for-the-badge&logo=redux)
-
-### Backend & Database
-![Node JS](https://img.shields.io/badge/Node.js-339933?style=for-the-badge&logo=node.js)
-![Express JS](https://img.shields.io/badge/Express.js-000000?style=for-the-badge&logo=express)
-![MongoDB](https://img.shields.io/badge/MongoDB-47A248?style=for-the-badge&logo=mongodb)
-![PostgreSQL](https://img.shields.io/badge/PostgreSQL-4169E1?style=for-the-badge&logo=postgresql)
-![Redis](https://img.shields.io/badge/Redis-DC382D?style=for-the-badge&logo=redis)
-
-### DevOps & Tools
-![Docker](https://img.shields.io/badge/Docker-2496ED?style=for-the-badge&logo=docker)
-![Kubernetes](https://img.shields.io/badge/Kubernetes-326CE5?style=for-the-badge&logo=kubernetes)
-![Git](https://img.shields.io/badge/Git-F05032?style=for-the-badge&logo=git)
-![Postman](https://img.shields.io/badge/Postman-FF6C37?style=for-the-badge&logo=postman)
-![Figma](https://img.shields.io/badge/Figma-F24E1E?style=for-the-badge&logo=figma)
-
-### Currently Exploring
-![LangChain](https://img.shields.io/badge/LangChain-121212?style=for-the-badge)
-![LangGraph](https://img.shields.io/badge/LangGraph-000000?style=for-the-badge)
-![RAG](https://img.shields.io/badge/RAG_Systems-111827?style=for-the-badge)
-![AI Agents](https://img.shields.io/badge/AI_Agents-4F46E5?style=for-the-badge)
-
----
-
-## 📌 Featured Projects
-
-### 🔹 QuickBookUs
-A modern appointment booking platform that helps businesses manage appointments, scheduling, and customer bookings efficiently.
-
-**Tech Stack:** Next.js, React, Node.js, MongoDB, Tailwind CSS
-
----
-
-### 🔹 EarlyFound
-A career page tracking platform that monitors company hiring pages and helps users discover opportunities faster.
-
-**Tech Stack:** Next.js, TypeScript, Automation, Web Scraping
-
----
-
-## 📊 GitHub Stats
-
-<p align="center">
-  <img height="170" src="https://github-readme-stats.vercel.app/api?username=jatinydu&show_icons=true&theme=tokyonight&hide_border=true" />
-  
-  <img height="170" src="https://github-readme-streak-stats.herokuapp.com/?user=jatinydu&theme=tokyonight&hide_border=true"/>
-</p>
-
-<p align="center">
-  <img src="https://github-readme-stats.vercel.app/api/top-langs/?username=jatinydu&layout=compact&theme=tokyonight&hide_border=true"/>
-</p>
-
----
-
-## 🧠 Current Focus
-
-```txt
-Building AI products
-Contributing to Open Source
-Improving System Design skills
-Learning Advanced GenAI Architectures
+<p align="center"><samp>i use arch btw</samp></p>
