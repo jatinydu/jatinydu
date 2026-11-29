@@ -2,7 +2,7 @@ name: Update profile card
 
 on:
   schedule:
-    - cron: "0 3 * * *"
+    - cron: "0 3 * * 1"  # every Monday 03:00 UTC
   workflow_dispatch:
   push:
     branches: [main]
@@ -28,7 +28,9 @@ jobs:
 
       - run: python scripts/gen_card.py assets
         env:
-          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          # PROFILE_TOKEN: personal access token that can read private repos, so
+          # private PRs and commits are counted. Falls back to the built-in token.
+          GITHUB_TOKEN: ${{ secrets.PROFILE_TOKEN || secrets.GITHUB_TOKEN }}
 
       - name: Commit card if changed
         run: |
