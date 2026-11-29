@@ -4,7 +4,7 @@ Writes assets/card.svg (avatar + profile), assets/projects.svg and assets/stats.
 usage: GITHUB_TOKEN=... python3 scripts/gen_card.py assets
 Needs Pillow and a token (GraphQL is used for commits, PRs and the contribution calendar).
 """
-import io, json, os, sys, time, urllib.request
+import io, json, os, sys, time, urllib.error, urllib.request
 from datetime import datetime, timezone
 from xml.sax.saxutils import escape as esc
 
@@ -12,7 +12,9 @@ from PIL import Image, ImageEnhance
 
 USER = "jatinydu"
 OUT = sys.argv[1] if len(sys.argv) > 1 else "assets"
-TOKEN = os.environ.get("GITHUB_TOKEN") or os.environ.get("GH_TOKEN")
+# PROFILE_TOKEN (personal token, can see private repos) is preferred; GITHUB_TOKEN is the fallback.
+TOKENS = [t.strip() for t in (os.environ.get("PROFILE_TOKEN"), os.environ.get("GITHUB_TOKEN"), os.environ.get("GH_TOKEN")) if t and t.strip()]
+TOKEN = TOKENS[0] if TOKENS else None
 
 MONO = "ui-monospace,SFMono-Regular,'JetBrains Mono','Cascadia Code',Menlo,Consolas,'Liberation Mono',monospace"
 BASE, SURF, OVER, HL = "#191724", "#1f1d2e", "#26233a", "#403d52"
@@ -42,12 +44,20 @@ STATUS_COLOR = {"building": GOLD, "shipped": FOAM, "contributing": IRIS}
 
 # ------------------------------------------------------------------ github api
 def req(url, data=None):
+    global TOKEN
     headers = {"Accept": "application/vnd.github+json", "User-Agent": "profile-card"}
     if TOKEN:
         headers["Authorization"] = f"Bearer {TOKEN}"
     r = urllib.request.Request(url, data=data, headers=headers)
-    with urllib.request.urlopen(r, timeout=30) as resp:
-        return resp.status, resp.read()
+    try:
+        with urllib.request.urlopen(r, timeout=30) as resp:
+            return resp.status, resp.read()
+    except urllib.error.HTTPError as e:
+        if e.code == 401 and TOKEN and len(TOKENS) > 1 and TOKEN != TOKENS[-1]:
+            print("warning: token rejected (401), falling back to the next token", file=sys.stderr)
+            TOKEN = TOKENS[TOKENS.index(TOKEN) + 1]
+            return req(url, data)
+        raise
 
 
 def get(path):

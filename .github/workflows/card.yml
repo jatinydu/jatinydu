@@ -33,8 +33,10 @@ jobs:
       - run: python scripts/gen_card.py assets
         env:
           # PROFILE_TOKEN: personal access token that can read private repos, so
-          # private PRs and commits are counted. Falls back to the built-in token.
-          GITHUB_TOKEN: ${{ secrets.PROFILE_TOKEN || secrets.GITHUB_TOKEN }}
+          # private PRs and commits are counted. The script falls back to the
+          # built-in token if it is missing or rejected.
+          PROFILE_TOKEN: ${{ secrets.PROFILE_TOKEN }}
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
 
       - name: Commit card if changed
         run: |
