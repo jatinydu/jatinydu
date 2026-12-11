@@ -96,21 +96,6 @@ pie title Code by language (bytes, own repos)
 ```
 <!-- LANGUAGES:END -->
 
-<details>
-<summary><b>Full stack</b></summary>
-<br>
-
-| | |
-| :-- | :-- |
-| **Languages** | TypeScript · JavaScript · Python |
-| **Frontend** | Next.js · React · Tailwind CSS |
-| **Backend** | Node.js · Express |
-| **Databases** | PostgreSQL · MongoDB · Redis |
-| **DevOps** | Docker · Kubernetes · Linux |
-| **Learning** | LangGraph · RAG · AI Agents |
-
-</details>
-
 ---
 
 <p align="center">
