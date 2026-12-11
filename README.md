@@ -36,10 +36,10 @@ I'm **Jatin**, a full-stack developer from Raipur, India. I take products from s
 ```text
 $ gh stats --user jatinydu --all-time
 
-  repos ..................... 27    pull requests ............. 59
+  repos ..................... 27    pull requests ............. 14
   stars ..................... 10    issues .................... 19
   followers ................. 20    streak ......... 3d (best 12d)
-  commits .................. 402    lines ..... +183,587 / -18,612
+  commits .................. 403    lines ..... +184,094 / -18,889
 
 $ gh contributions --last-year
 
@@ -52,7 +52,7 @@ Wed  ·░░▒·░░·░░··░····░···░···▒▒░░·�
 Fri  ·▒·░····░░······░░····░··░░··············░·░·░▒░▒█▒▒░
      ···░····░░···▒········░··▒▒··············░▒▒░▒▒·░░▒▓ 
 
-     829 contributions in the last year  less · ░ ▒ ▓ █ more
+     830 contributions in the last year  less · ░ ▒ ▓ █ more
 ```
 <!-- STATS:END -->
 
@@ -63,7 +63,7 @@ xychart-beta
     title "Contributions per month"
     x-axis ["Jan 26", "Feb 26", "Mar 26", "Apr 26", "May 26", "Jun 26", "Jul 26", "Aug 26", "Sep 26", "Oct 26", "Nov 26", "Dec 26"]
     y-axis "contributions" 0 --> 318
-    bar [16, 38, 31, 20, 21, 75, 0, 0, 56, 155, 276, 84]
+    bar [16, 38, 31, 20, 21, 75, 0, 0, 56, 155, 276, 85]
 ```
 <!-- MONTHLY:END -->
 
