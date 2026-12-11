@@ -1,6 +1,8 @@
 """Small GitHub REST + GraphQL client and the live-data fetch used by the README.
 
 Token order: PROFILE_TOKEN (personal token, can see private repos), then GITHUB_TOKEN, then GH_TOKEN.
+A PROFILE_TOKEN that is set but rejected stops the run instead of falling back: the fallback
+token cannot see private work, so it would publish lower, wrong numbers.
 """
 import json, os, sys, time, urllib.error, urllib.request
 from datetime import datetime, timezone
@@ -11,7 +13,6 @@ TOKEN = TOKENS[0] if TOKENS else None
 
 
 def req(url, data=None):
-    global TOKEN
     headers = {"Accept": "application/vnd.github+json", "User-Agent": "profile-readme"}
     if TOKEN:
         headers["Authorization"] = f"Bearer {TOKEN}"
@@ -20,10 +21,12 @@ def req(url, data=None):
         with urllib.request.urlopen(r, timeout=30) as resp:
             return resp.status, resp.read()
     except urllib.error.HTTPError as e:
-        if e.code == 401 and TOKEN and TOKEN != TOKENS[-1]:
-            print("warning: token rejected (401), falling back to the next token", file=sys.stderr)
-            TOKEN = TOKENS[TOKENS.index(TOKEN) + 1]
-            return req(url, data)
+        if e.code == 401 and TOKEN and TOKEN == os.environ.get("PROFILE_TOKEN", "").strip():
+            # ::error:: shows as an annotation on the Actions run.
+            print("::error::PROFILE_TOKEN was rejected (401): it is expired or revoked. "
+                  "Create a new token and update the PROFILE_TOKEN secret; the README was left unchanged.",
+                  file=sys.stderr)
+            sys.exit(1)
         raise
 
 
@@ -56,7 +59,7 @@ def fetch():
 
     add = dele = 0
     for r in own:
-        for _ in range(6):  # stats endpoint answers 202 while GitHub computes it
+        for _ in range(10):  # stats endpoint answers 202 while GitHub computes it
             status, body = req(f"https://api.github.com/repos/{r['full_name']}/stats/contributors")
             if status == 202:
                 time.sleep(3)
@@ -67,6 +70,9 @@ def fetch():
                         add += sum(w["a"] for w in a["weeks"])
                         dele += sum(w["d"] for w in a["weeks"])
             break
+        else:
+            print(f"::warning::line stats for {r['full_name']} were still being computed; lines of code are undercounted this run",
+                  file=sys.stderr)
 
     q = """query($u:String!){user(login:$u){
              pullRequests{totalCount} issues{totalCount}

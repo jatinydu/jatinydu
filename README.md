@@ -36,7 +36,7 @@ I'm **Jatin**, a full-stack developer from Raipur, India. I take products from s
 ```text
 $ gh stats --user jatinydu --all-time
 
-  repos ..................... 27    pull requests ............. 14
+  repos ..................... 27    pull requests ............. 59
   stars ..................... 10    issues .................... 19
   followers ................. 20    streak ......... 3d (best 12d)
   commits .................. 403    lines ..... +184,094 / -18,889

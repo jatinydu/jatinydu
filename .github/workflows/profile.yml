@@ -22,9 +22,9 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 10
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
 
-      - uses: actions/setup-python@v5
+      - uses: actions/setup-python@v7
         with:
           python-version: "3.12"
 
@@ -34,8 +34,9 @@ jobs:
       - run: python scripts/update_readme.py README.md
         env:
           # PROFILE_TOKEN: personal access token that can read private repos, so
-          # private PRs and commits are counted. The script falls back to the
-          # built-in token if it is missing or rejected.
+          # private PRs and commits are counted. If it is missing, the built-in
+          # token is used (public data only). If it is set but rejected, the run
+          # fails and the README keeps its last correct numbers.
           PROFILE_TOKEN: ${{ secrets.PROFILE_TOKEN }}
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
 
